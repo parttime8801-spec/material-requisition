@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html class="dark" lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#135bec">
+    <title>จัดการผู้ใช้งาน - ระบบเบิกจ่ายวัสดุ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "Noto Sans Thai", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white">
+
+    <div
+        class="relative flex min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark">
+
+        <!-- Top App Bar -->
+        <header
+            class="sticky top-0 z-20 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+            <div class="flex items-center justify-between px-4 py-3">
+                <button onclick="window.history.back()"
+                    class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                </button>
+                <h1 class="text-lg font-bold flex-1 text-center">จัดการผู้ใช้งาน</h1>
+                <button
+                    class="flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white shadow-lg shadow-primary/30 hover:bg-blue-600 transition-all">
+                    <span class="material-symbols-outlined">person_add</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="px-4 py-3">
+            <div class="relative">
+                <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                    <span class="material-symbols-outlined text-gray-500">search</span>
+                </div>
+                <input
+                    class="block w-full p-3 pl-10 text-sm rounded-lg bg-white dark:bg-[#1c2333] border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder:text-gray-400 focus:ring-2 focus:ring-primary focus:border-primary"
+                    placeholder="ค้นหาชื่อหรือรหัสพนักงาน..." type="text" />
+            </div>
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="px-4 pb-4">
+            <div class="flex gap-2 overflow-x-auto no-scrollbar">
+                <button
+                    class="user-filter active whitespace-nowrap px-4 py-2 rounded-full bg-primary text-white text-sm font-medium shadow-md"
+                    data-role="all">
+                    ทั้งหมด
+                </button>
+                <button
+                    class="user-filter whitespace-nowrap px-4 py-2 rounded-full bg-white dark:bg-[#282e39] text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 text-sm font-medium"
+                    data-role="admin">
+                    ผู้ดูแลระบบ
+                </button>
+                <button
+                    class="user-filter whitespace-nowrap px-4 py-2 rounded-full bg-white dark:bg-[#282e39] text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 text-sm font-medium"
+                    data-role="manager">
+                    ผู้จัดการ
+                </button>
+                <button
+                    class="user-filter whitespace-nowrap px-4 py-2 rounded-full bg-white dark:bg-[#282e39] text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 text-sm font-medium"
+                    data-role="user">
+                    ผู้ใช้ทั่วไป
+                </button>
+            </div>
+        </div>
+
+        <!-- User Count -->
+        <div class="px-4 pb-3">
+            <p class="text-sm text-gray-500 dark:text-gray-400">
+                รวมผู้ใช้งานทั้งหมด <span class="font-bold text-primary">12 คน</span>
+                <span
+                    class="inline-flex items-center ml-2 px-2 py-0.5 rounded-full bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-green-500 mr-1.5"></span>
+                    ใช้งานอยู่
+                </span>
+            </p>
+        </div>
+
+        <!-- User List -->
+        <main class="flex-1 px-4 pb-24 space-y-3">
+            <!-- User 1: Admin -->
+            <div
+                class="bg-white dark:bg-[#1c2333] rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <div
+                            class="flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 text-white text-lg font-bold">
+                            สม
+                        </div>
+                        <span
+                            class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-white dark:border-[#1c2333] rounded-full"></span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2">
+                            <p class="font-bold text-sm">สมยศ ใจดี</p>
+                            <span class="material-symbols-outlined text-blue-500 text-sm">verified</span>
+                        </div>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">ผู้ดูแลระบบ</p>
+                    </div>
+                    <button
+                        class="flex items-center justify-center w-8 h-8 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        <span class="material-symbols-outlined text-gray-400">more_vert</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- User 2: Manager -->
+            <div
+                class="bg-white dark:bg-[#1c2333] rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <div
+                            class="flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 text-white text-lg font-bold">
+                            วิ
+                        </div>
+                        <span
+                            class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-white dark:border-[#1c2333] rounded-full"></span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-bold text-sm">วิไล รักเรียน</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">ผู้จัดการแผนกบัญชี</p>
+                    </div>
+                    <button
+                        class="flex items-center justify-center w-8 h-8 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        <span class="material-symbols-outlined text-gray-400">more_vert</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- User 3: Active -->
+            <div
+                class="bg-white dark:bg-[#1c2333] rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <div
+                            class="flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-green-500 to-green-600 text-white text-lg font-bold">
+                            พ
+                        </div>
+                        <span
+                            class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-white dark:border-[#1c2333] rounded-full"></span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-bold text-sm">พงศ์ศักดิ์ มีชัย</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">เจ้าหน้าที่คลังสินค้า</p>
+                    </div>
+                    <button
+                        class="flex items-center justify-center w-8 h-8 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        <span class="material-symbols-outlined text-gray-400">more_vert</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- User 4: Inactive -->
+            <div
+                class="bg-white dark:bg-[#1c2333] rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800 opacity-60">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <div
+                            class="flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-gray-400 to-gray-500 text-white text-lg font-bold">
+                            นก
+                        </div>
+                        <span
+                            class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-gray-400 border-2 border-white dark:border-[#1c2333] rounded-full"></span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-bold text-sm">นก ภาคภูมิ</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">ลาออก</p>
+                    </div>
+                    <button
+                        class="flex items-center justify-center w-8 h-8 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        <span class="material-symbols-outlined text-gray-400">more_vert</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- User 5 -->
+            <div
+                class="bg-white dark:bg-[#1c2333] rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <div
+                            class="flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-amber-500 to-amber-600 text-white text-lg font-bold">
+                            ก
+                        </div>
+                        <span
+                            class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-white dark:border-[#1c2333] rounded-full"></span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-bold text-sm">กมลา ศรีสุข</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">พนักงานทั่วไป</p>
+                    </div>
+                    <button
+                        class="flex items-center justify-center w-8 h-8 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        <span class="material-symbols-outlined text-gray-400">more_vert</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- User 6 -->
+            <div
+                class="bg-white dark:bg-[#1c2333] rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <div
+                            class="flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-cyan-500 to-cyan-600 text-white text-lg font-bold">
+                            ท
+                        </div>
+                        <span
+                            class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-yellow-500 border-2 border-white dark:border-[#1c2333] rounded-full"></span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-bold text-sm">ทวีศักดิ์ มั่นคง</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">เจ้าหน้าที่ไอที</p>
+                    </div>
+                    <button
+                        class="flex items-center justify-center w-8 h-8 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        <span class="material-symbols-outlined text-gray-400">more_vert</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Floating Action Button -->
+        <div class="fixed bottom-24 right-4 z-20">
+            <button
+                class="flex items-center justify-center rounded-full size-14 bg-primary text-white shadow-xl shadow-primary/40 hover:bg-blue-600 transition-all active:scale-90">
+                <span class="material-symbols-outlined text-[28px]">person_add</span>
+            </button>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav
+            class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white dark:bg-[#1c2333] border-t border-gray-200 dark:border-gray-800 z-30">
+            <div class="flex items-center justify-around h-16 px-4">
+                <a href="index.html"
+                    class="flex flex-col items-center gap-1 text-gray-400 dark:text-gray-500 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">home</span>
+                    <span class="text-xs font-medium">หน้าแรก</span>
+                </a>
+                <a href="users.html" class="flex flex-col items-center gap-1 text-primary">
+                    <span class="material-symbols-outlined fill-current">group</span>
+                    <span class="text-xs font-medium">ผู้ใช้</span>
+                </a>
+                <a href="reports.html"
+                    class="flex flex-col items-center gap-1 text-gray-400 dark:text-gray-500 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">analytics</span>
+                    <span class="text-xs font-medium">รายงาน</span>
+                </a>
+                <a href="settings.html"
+                    class="flex flex-col items-center gap-1 text-gray-400 dark:text-gray-500 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span class="text-xs font-medium">ตั้งค่า</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // User filter
+        document.querySelectorAll('.user-filter').forEach(filter => {
+            filter.addEventListener('click', function () {
+                document.querySelectorAll('.user-filter').forEach(f => {
+                    f.classList.remove('active', 'bg-primary', 'text-white', 'shadow-md');
+                    f.classList.add('bg-white', 'dark:bg-[#282e39]', 'text-gray-600', 'dark:text-gray-300', 'border');
+                });
+                this.classList.add('active', 'bg-primary', 'text-white', 'shadow-md');
+                this.classList.remove('bg-white', 'dark:bg-[#282e39]', 'text-gray-600', 'dark:text-gray-300', 'border');
+            });
+        });
+    </script>
+</body>
+
+</html>

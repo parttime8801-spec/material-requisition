@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html class="dark" lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#135bec">
+    <title>เบิกวัสดุอุปกรณ์ - ระบบเบิกจ่ายวัสดุ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "Noto Sans Thai", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white">
+
+    <div
+        class="relative flex min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark">
+
+        <!-- Top App Bar -->
+        <header
+            class="flex items-center justify-between px-4 py-3 bg-background-light dark:bg-background-dark border-b border-gray-200 dark:border-gray-800 sticky top-0 z-20">
+            <button onclick="window.history.back()"
+                class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </button>
+            <h1 class="text-lg font-bold flex-1 text-center">เบิกวัสดุอุปกรณ์</h1>
+            <button
+                class="relative flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+                <span class="material-symbols-outlined">notifications</span>
+                <span
+                    class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-background-light dark:border-background-dark"></span>
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto pb-32">
+
+            <!-- Search Bar -->
+            <div class="px-4 py-3 sticky top-0 z-10 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm">
+                <div
+                    class="flex w-full items-center rounded-xl h-12 bg-white dark:bg-[#1c2333] shadow-sm border border-gray-200 dark:border-gray-700 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+                    <div class="flex items-center justify-center pl-4 pr-2 text-gray-400">
+                        <span class="material-symbols-outlined">search</span>
+                    </div>
+                    <input id="searchInput"
+                        class="flex-1 bg-transparent border-none focus:ring-0 text-base placeholder:text-gray-400 pr-4"
+                        placeholder="ค้นหาวัสดุอุปกรณ์..." type="text" />
+                </div>
+            </div>
+
+            <!-- Category Chips -->
+            <div class="flex gap-3 px-4 py-2 overflow-x-auto no-scrollbar">
+                <button
+                    class="category-chip active flex h-9 shrink-0 items-center justify-center px-4 rounded-lg bg-primary text-white text-sm font-medium shadow-md shadow-primary/20 transition-all"
+                    data-category="all">
+                    ทั้งหมด
+                </button>
+                <button
+                    class="category-chip flex h-9 shrink-0 items-center justify-center px-4 rounded-lg bg-white dark:bg-[#1c2333] text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 text-sm font-medium transition-all"
+                    data-category="เครื่องเขียน">
+                    เครื่องเขียน
+                </button>
+                <button
+                    class="category-chip flex h-9 shrink-0 items-center justify-center px-4 rounded-lg bg-white dark:bg-[#1c2333] text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 text-sm font-medium transition-all"
+                    data-category="ไอที">
+                    ไอที
+                </button>
+                <button
+                    class="category-chip flex h-9 shrink-0 items-center justify-center px-4 rounded-lg bg-white dark:bg-[#1c2333] text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 text-sm font-medium transition-all"
+                    data-category="สำนักงาน">
+                    สำนักงาน
+                </button>
+            </div>
+
+            <!-- Inventory List -->
+            <div id="inventoryList" class="flex flex-col gap-4 p-4">
+                <!-- Items will be dynamically loaded here -->
+            </div>
+        </main>
+
+        <!-- Floating Footer -->
+        <footer
+            class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white dark:bg-[#161d2a]/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-700 p-4 pb-8 z-50 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+            <div class="flex items-center justify-between mb-3 px-1">
+                <span class="text-sm font-medium text-gray-600 dark:text-gray-300">
+                    เลือกแล้ว: <span id="cartCount" class="text-primary font-bold">0 รายการ</span>
+                </span>
+                <button id="clearCartBtn"
+                    class="text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-red-500 transition-colors">
+                    ล้างทั้งหมด
+                </button>
+            </div>
+            <button id="submitBtn"
+                class="flex w-full items-center justify-center rounded-xl h-12 bg-primary hover:bg-blue-600 text-white gap-2 text-base font-bold shadow-lg shadow-blue-500/20 active:scale-[0.99] transition-all">
+                <span>ยืนยันการเบิก</span>
+                <span class="material-symbols-outlined text-xl">check_circle</span>
+            </button>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Inventory items
+        const inventory = [
+            {
+                id: 1,
+                name: 'ปากกาลูกลื่นสีน้ำเงิน',
+                category: 'เครื่องเขียน',
+                stock: 50,
+                unit: 'ชิ้น',
+                icon: 'edit'
+            },
+            {
+                id: 2,
+                name: 'กระดาษ A4 (รีม)',
+                category: 'สำนักงาน',
+                stock: 12,
+                unit: 'รีม',
+                icon: 'description'
+            },
+            {
+                id: 3,
+                name: 'สาย HDMI 2 เมตร',
+                category: 'ไอที',
+                stock: 3,
+                unit: 'เส้น',
+                icon: 'cable',
+                lowStock: true
+            },
+            {
+                id: 4,
+                name: 'เทปใส 1 นิ้ว',
+                category: 'สำนักงาน',
+                stock: 24,
+                unit: 'ม้วน',
+                icon: 'sticky_note_2'
+            },
+            {
+                id: 5,
+                name: 'เครื่องเย็บกระดาษ',
+                category: 'สำนักงาน',
+                stock: 8,
+                unit: 'ชิ้น',
+                icon: 'push_pin'
+            },
+            {
+                id: 6,
+                name: 'หมึกพิมพ์ HP 680',
+                category: 'ไอที',
+                stock: 5,
+                unit: 'ตลับ',
+                icon: 'print'
+            },
+            {
+                id: 7,
+                name: 'ไส้ปากกาสีดำ',
+                category: 'เครื่องเขียน',
+                stock: 30,
+                unit: 'ชิ้น',
+                icon: 'edit'
+            }
+        ];
+
+        let cart = {};
+        let currentCategory = 'all';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function () {
+            renderInventory();
+            setupEventListeners();
+        });
+
+        function renderInventory(filter = '') {
+            const container = document.getElementById('inventoryList');
+            container.innerHTML = '';
+
+            const filtered = inventory.filter(item => {
+                const matchesCategory = currentCategory === 'all' || item.category === currentCategory;
+                const matchesSearch = item.name.toLowerCase().includes(filter.toLowerCase());
+                return matchesCategory && matchesSearch;
+            });
+
+            filtered.forEach(item => {
+                const quantity = cart[item.id] || 0;
+                const stockClass = item.lowStock ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400' :
+                    'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400';
+
+                const itemHTML = `
+                    <div class="flex flex-col bg-white dark:bg-[#1c2333] rounded-xl p-3 shadow-sm border border-gray-100 dark:border-gray-800">
+                        <div class="flex gap-4">
+                            <div class="flex items-center justify-center w-[72px] h-[72px] rounded-lg bg-gray-100 dark:bg-gray-800 shrink-0">
+                                <span class="material-symbols-outlined text-4xl text-gray-500 dark:text-gray-400">${item.icon}</span>
+                            </div>
+                            <div class="flex flex-1 flex-col justify-center min-w-0">
+                                <p class="text-base font-bold truncate">${item.name}</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">หมวดหมู่: ${item.category}</p>
+                                <div class="mt-1">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${stockClass}">
+                                        ${item.lowStock ? '<span class="material-symbols-outlined text-xs mr-1">warning</span>' : ''}
+                                        คงเหลือ: ${item.stock} ${item.unit}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-100 dark:border-gray-800">
+                            <span class="text-sm font-medium text-gray-500 dark:text-gray-400">จำนวนที่ต้องการ</span>
+                            <div class="flex items-center gap-1 bg-gray-50 dark:bg-[#151a25] rounded-lg p-1">
+                                <button onclick="decreaseQuantity(${item.id})" class="size-8 flex items-center justify-center rounded-md bg-white dark:bg-[#282e39] text-gray-900 dark:text-white shadow-sm hover:bg-gray-50 dark:hover:bg-[#343b48] transition-colors ${quantity === 0 ? 'opacity-50 cursor-not-allowed' : ''}" ${quantity === 0 ? 'disabled' : ''}>
+                                    <span class="material-symbols-outlined text-sm">remove</span>
+                                </button>
+                                <input 
+                                    type="number" 
+                                    value="${quantity}" 
+                                    readonly
+                                    class="w-10 text-center bg-transparent border-none p-0 text-base font-semibold ${quantity === 0 ? 'text-gray-400' : 'text-gray-900 dark:text-white'} focus:ring-0"
+                                />
+                                <button onclick="increaseQuantity(${item.id}, ${item.stock})" class="size-8 flex items-center justify-center rounded-md bg-primary text-white shadow-sm hover:bg-blue-600 transition-colors">
+                                    <span class="material-symbols-outlined text-sm">add</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += itemHTML;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-12 text-gray-400">
+                        <span class="material-symbols-outlined text-6xl mb-4">inventory_2</span>
+                        <p class="text-lg font-medium">ไม่พบรายการวัสดุ</p>
+                    </div>
+                `;
+            }
+        }
+
+        function increaseQuantity(itemId, maxStock) {
+            const current = cart[itemId] || 0;
+            if (current < maxStock) {
+                cart[itemId] = current + 1;
+                updateUI();
+            }
+        }
+
+        function decreaseQuantity(itemId) {
+            const current = cart[itemId] || 0;
+            if (current > 0) {
+                cart[itemId] = current - 1;
+                if (cart[itemId] === 0) {
+                    delete cart[itemId];
+                }
+                updateUI();
+            }
+        }
+
+        function updateUI() {
+            renderInventory(document.getElementById('searchInput').value);
+            updateCartCount();
+        }
+
+        function updateCartCount() {
+            const total = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
+            document.getElementById('cartCount').textContent = `${total} รายการ`;
+        }
+
+        function setupEventListeners() {
+            // Search
+            document.getElementById('searchInput').addEventListener('input', function (e) {
+                renderInventory(e.target.value);
+            });
+
+            // Category filter
+            document.querySelectorAll('.category-chip').forEach(chip => {
+                chip.addEventListener('click', function () {
+                    document.querySelectorAll('.category-chip').forEach(c => {
+                        c.classList.remove('active', 'bg-primary', 'text-white', 'shadow-md', 'shadow-primary/20');
+                        c.classList.add('bg-white', 'dark:bg-[#1c2333]', 'text-gray-600', 'dark:text-gray-300', 'border', 'border-gray-200', 'dark:border-gray-700');
+                    });
+                    this.classList.add('active', 'bg-primary', 'text-white', 'shadow-md', 'shadow-primary/20');
+                    this.classList.remove('bg-white', 'dark:bg-[#1c2333]', 'text-gray-600', 'dark:text-gray-300', 'border', 'border-gray-200', 'dark:border-gray-700');
+
+                    currentCategory = this.dataset.category;
+                    renderInventory(document.getElementById('searchInput').value);
+                });
+            });
+
+            // Clear cart
+            document.getElementById('clearCartBtn').addEventListener('click', function () {
+                if (confirm('ต้องการล้างรายการทั้งหมดหรือไม่?')) {
+                    cart = {};
+                    updateUI();
+                }
+            });
+
+            // Submit
+            document.getElementById('submitBtn').addEventListener('click', function () {
+                const total = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
+                if (total === 0) {
+                    alert('กรุณาเลือกรายการวัสดุที่ต้องการเบิก');
+                    return;
+                }
+
+                const items = Object.entries(cart).map(([id, qty]) => {
+                    const item = inventory.find(i => i.id === parseInt(id));
+                    return `${item.name} x${qty} ${item.unit}`;
+                }).join('\n');
+
+                if (confirm(`ยืนยันการเบิกวัสดุ?\n\n${items}`)) {
+                    // Save to history
+                    const requisition = {
+                        items: Object.entries(cart).map(([id, qty]) => ({
+                            id: parseInt(id),
+                            quantity: qty
+                        })),
+                        date: new Date().toISOString(),
+                        status: 'pending'
+                    };
+
+                    const history = JSON.parse(localStorage.getItem('history') || '[]');
+                    history.unshift(requisition);
+                    localStorage.setItem('history', JSON.stringify(history));
+
+                    alert('ส่งคำขอเบิกวัสดุเรียบร้อยแล้ว!');
+                    cart = {};
+                    updateUI();
+                    window.location.href = 'history.html';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

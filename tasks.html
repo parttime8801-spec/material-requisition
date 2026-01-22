@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html class="dark" lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#135bec">
+    <title>การปฏิบัติงาน - ระบบเบิกจ่ายวัสดุ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "Noto Sans Thai", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white">
+
+    <div
+        class="relative flex min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark">
+
+        <!-- Top App Bar -->
+        <header
+            class="sticky top-0 z-20 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+            <div class="flex items-center justify-between px-4 py-3">
+                <h1 class="text-lg font-bold flex-1">การปฏิบัติงาน</h1>
+                <div class="flex items-center gap-2">
+                    <button
+                        class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <button
+                        class="flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white shadow-lg shadow-primary/30 hover:bg-blue-600 transition-all">
+                        <span class="material-symbols-outlined">add</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="px-4 py-3 sticky top-[65px] z-10 bg-background-light dark:bg-background-dark">
+            <div
+                class="relative flex items-center rounded-xl h-12 bg-white dark:bg-[#1c2333] shadow-sm border border-gray-200 dark:border-gray-700 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+                <div class="absolute left-4 text-gray-400 pointer-events-none">
+                    <span class="material-symbols-outlined">search</span>
+                </div>
+                <input
+                    class="w-full bg-transparent border-none focus:ring-0 text-base placeholder:text-gray-400 pl-11 pr-12"
+                    placeholder="ค้นหางาน, รหัส ID, หรือสถานที่..." type="text" />
+                <div class="absolute right-3">
+                    <button class="p-1 rounded-md text-gray-400 hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">tune</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="flex gap-3 px-4 py-2 overflow-x-auto no-scrollbar">
+            <button
+                class="task-filter active flex h-9 shrink-0 items-center justify-center px-4 rounded-full bg-primary text-white shadow-md"
+                data-status="all">
+                <span class="text-sm font-medium">ทั้งหมด</span>
+            </button>
+            <button
+                class="task-filter flex h-9 shrink-0 items-center justify-center px-4 rounded-full bg-white dark:bg-[#1c2333] border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300"
+                data-status="pending">
+                <span class="text-sm font-medium">รอดำเนินการ</span>
+                <span
+                    class="ml-2 flex items-center justify-center bg-gray-100 dark:bg-gray-700 text-xs font-bold rounded-full h-5 w-5">3</span>
+            </button>
+            <button
+                class="task-filter flex h-9 shrink-0 items-center justify-center px-4 rounded-full bg-white dark:bg-[#1c2333] border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300"
+                data-status="inprogress">
+                <span class="text-sm font-medium">กำลังทำ</span>
+                <span
+                    class="ml-2 flex items-center justify-center bg-blue-100 dark:bg-blue-900/30 text-primary text-xs font-bold rounded-full h-5 w-5">2</span>
+            </button>
+            <button
+                class="task-filter flex h-9 shrink-0 items-center justify-center px-4 rounded-full bg-white dark:bg-[#1c2333] border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300"
+                data-status="completed">
+                <span class="text-sm font-medium">เสร็จสิ้น</span>
+            </button>
+        </div>
+
+        <!-- Date Header -->
+        <div class="px-4 py-4 flex justify-between items-end">
+            <div>
+                <p class="text-sm font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">วันนี้</p>
+                <h3 class="text-lg font-bold">24 ตุลาคม 2566</h3>
+            </div>
+            <button class="text-primary text-sm font-medium hover:underline">ดูปฏิทิน</button>
+        </div>
+
+        <!-- Task List -->
+        <main class="flex-1 px-4 pb-24 space-y-4">
+            <!-- Task 1: In Progress -->
+            <div
+                class="relative flex flex-col bg-white dark:bg-[#1c2333] rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-all overflow-hidden cursor-pointer">
+                <div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+                <div class="p-4 flex gap-4">
+                    <div class="shrink-0 pt-1">
+                        <div
+                            class="flex items-center justify-center rounded-lg bg-blue-50 dark:bg-primary/10 text-primary size-12">
+                            <span class="material-symbols-outlined">build</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-1 flex-col gap-1">
+                        <div class="flex justify-between items-start">
+                            <p class="font-bold text-base line-clamp-1">ซ่อมบำรุงเครื่องปรับอากาศ</p>
+                            <span
+                                class="inline-flex items-center rounded-md bg-blue-50 dark:bg-blue-900/30 px-2 py-1 text-xs font-medium text-blue-700 dark:text-blue-300 whitespace-nowrap ml-2">กำลังทำ</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-gray-500 dark:text-gray-400 text-xs">
+                            <span class="material-symbols-outlined text-[16px]">schedule</span>
+                            <span>10:00 - 12:00 น.</span>
+                            <span class="w-1 h-1 rounded-full bg-gray-300 dark:bg-gray-600"></span>
+                            <span>#REQ-001</span>
+                        </div>
+                        <div class="mt-2 flex items-center gap-2 text-sm">
+                            <span class="material-symbols-outlined text-[18px] text-gray-400">location_on</span>
+                            <span class="truncate">อาคาร A, ห้อง 201</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task 2: Pending -->
+            <div
+                class="relative flex flex-col bg-white dark:bg-[#1c2333] rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-all overflow-hidden cursor-pointer">
+                <div class="absolute top-0 left-0 w-1 h-full bg-yellow-500"></div>
+                <div class="p-4 flex gap-4">
+                    <div class="shrink-0 pt-1">
+                        <div
+                            class="flex items-center justify-center rounded-lg bg-yellow-50 dark:bg-yellow-500/10 text-yellow-600 dark:text-yellow-500 size-12">
+                            <span class="material-symbols-outlined">inventory_2</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-1 flex-col gap-1">
+                        <div class="flex justify-between items-start">
+                            <p class="font-bold text-base line-clamp-1">เบิกจ่ายอุปกรณ์สำนักงาน</p>
+                            <span
+                                class="inline-flex items-center rounded-md bg-yellow-50 dark:bg-yellow-900/30 px-2 py-1 text-xs font-medium text-yellow-700 dark:text-yellow-500 whitespace-nowrap ml-2">รอดำเนินการ</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-gray-500 dark:text-gray-400 text-xs">
+                            <span class="material-symbols-outlined text-[16px]">schedule</span>
+                            <span>14:00 น.</span>
+                            <span class="w-1 h-1 rounded-full bg-gray-300 dark:bg-gray-600"></span>
+                            <span>#REQ-002</span>
+                        </div>
+                        <div class="mt-2 flex items-center gap-2 text-sm">
+                            <span class="material-symbols-outlined text-[18px] text-gray-400">domain</span>
+                            <span class="truncate">แผนกบัญชี ชั้น 3</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task 3: Urgent -->
+            <div
+                class="relative flex flex-col bg-white dark:bg-[#1c2333] rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-all overflow-hidden cursor-pointer">
+                <div class="absolute top-0 left-0 w-1 h-full bg-red-500"></div>
+                <div class="p-4 flex gap-4">
+                    <div class="shrink-0 pt-1">
+                        <div
+                            class="flex items-center justify-center rounded-lg bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-500 size-12">
+                            <span class="material-symbols-outlined">warning</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-1 flex-col gap-1">
+                        <div class="flex justify-between items-start">
+                            <div class="flex flex-col">
+                                <p class="font-bold text-base line-clamp-1">ตรวจสอบระบบไฟฉุกเฉิน</p>
+                                <span class="text-red-500 text-xs font-medium mt-0.5">ด่วนมาก</span>
+                            </div>
+                            <span
+                                class="inline-flex items-center rounded-md bg-yellow-50 dark:bg-yellow-900/30 px-2 py-1 text-xs font-medium text-yellow-700 dark:text-yellow-500 whitespace-nowrap ml-2">รอดำเนินการ</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-gray-500 dark:text-gray-400 text-xs mt-1">
+                            <span class="material-symbols-outlined text-[16px]">schedule</span>
+                            <span>15:30 น.</span>
+                            <span class="w-1 h-1 rounded-full bg-gray-300 dark:bg-gray-600"></span>
+                            <span>#REQ-003</span>
+                        </div>
+                        <div class="mt-2 flex items-center gap-2 text-sm">
+                            <span class="material-symbols-outlined text-[18px] text-gray-400">location_on</span>
+                            <span class="truncate">อาคารจอดรถ โซน C</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Yesterday Header -->
+            <div class="pt-4">
+                <p class="text-sm font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3">
+                    เมื่อวานนี้</p>
+            </div>
+
+            <!-- Task 4: Completed -->
+            <div
+                class="relative flex flex-col bg-white dark:bg-[#1c2333]/60 rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-all overflow-hidden cursor-pointer opacity-80 hover:opacity-100">
+                <div class="absolute top-0 left-0 w-1 h-full bg-green-500"></div>
+                <div class="p-4 flex gap-4">
+                    <div class="shrink-0 pt-1">
+                        <div
+                            class="flex items-center justify-center rounded-lg bg-green-50 dark:bg-green-500/10 text-green-600 dark:text-green-500 size-12">
+                            <span class="material-symbols-outlined">check_circle</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-1 flex-col gap-1">
+                        <div class="flex justify-between items-start">
+                            <p class="font-bold text-base line-clamp-1">เปลี่ยนหลอดไฟทางเดิน</p>
+                            <span
+                                class="inline-flex items-center rounded-md bg-green-50 dark:bg-green-900/30 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 whitespace-nowrap ml-2">เสร็จสิ้น</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-gray-500 dark:text-gray-400 text-xs">
+                            <span class="material-symbols-outlined text-[16px]">event_available</span>
+                            <span>23 ต.ค. 16:45 น.</span>
+                            <span class="w-1 h-1 rounded-full bg-gray-300 dark:bg-gray-600"></span>
+                            <span>#REQ-000</span>
+                        </div>
+                        <div class="mt-2 flex items-center gap-2 text-sm">
+                            <span class="material-symbols-outlined text-[18px] text-gray-400">location_on</span>
+                            <span class="truncate">ทางเดินชั้น 2</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Floating Action Button -->
+        <div class="fixed bottom-24 right-4 z-20">
+            <button
+                class="flex items-center justify-center rounded-full size-14 bg-primary text-white shadow-xl shadow-primary/40 hover:bg-blue-600 transition-all active:scale-90">
+                <span class="material-symbols-outlined text-[28px]">add</span>
+            </button>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav
+            class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white dark:bg-[#1c2333] border-t border-gray-200 dark:border-gray-800 z-30">
+            <div class="flex items-center justify-around h-16 px-4">
+                <a href="index.html"
+                    class="flex flex-col items-center gap-1 text-gray-400 dark:text-gray-500 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">home</span>
+                    <span class="text-xs font-medium">หน้าแรก</span>
+                </a>
+                <a href="requisition.html"
+                    class="flex flex-col items-center gap-1 text-gray-400 dark:text-gray-500 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">add_shopping_cart</span>
+                    <span class="text-xs font-medium">เบิกวัสดุ</span>
+                </a>
+                <a href="tasks.html" class="flex flex-col items-center gap-1 text-primary">
+                    <span class="material-symbols-outlined fill-current">assignment</span>
+                    <span class="text-xs font-medium">งาน</span>
+                </a>
+                <a href="settings.html"
+                    class="flex flex-col items-center gap-1 text-gray-400 dark:text-gray-500 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span class="text-xs font-medium">ตั้งค่า</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Task filter
+        document.querySelectorAll('.task-filter').forEach(filter => {
+            filter.addEventListener('click', function () {
+                document.querySelectorAll('.task-filter').forEach(f => {
+                    f.classList.remove('active', 'bg-primary', 'text-white', 'shadow-md');
+                    f.classList.add('bg-white', 'dark:bg-[#1c2333]', 'border', 'text-gray-600', 'dark:text-gray-300');
+                });
+                this.classList.add('active', 'bg-primary', 'text-white', 'shadow-md');
+                this.classList.remove('bg-white', 'dark:bg-[#1c2333]', 'border', 'text-gray-600', 'dark:text-gray-300');
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html class="dark" lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#135bec">
+    <title>ตั้งค่า - ระบบเบิกจ่ายวัสดุ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "Noto Sans Thai", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white">
+
+    <div
+        class="relative flex min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark">
+
+        <!-- Top App Bar -->
+        <header
+            class="sticky top-0 z-20 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+            <div class="flex items-center justify-between px-4 py-3">
+                <button onclick="window.history.back()"
+                    class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                </button>
+                <h1 class="text-lg font-bold">ตั้งค่า</h1>
+                <div class="w-10"></div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto pb-24">
+
+            <!-- Profile Section -->
+            <section class="p-4">
+                <div
+                    class="bg-white dark:bg-[#1c2333] rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800">
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 text-white text-2xl font-bold">
+                            สท
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-bold text-lg">สมศักดิ์ ใจดี</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">admin@company.com</p>
+                        </div>
+                        <button
+                            class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Appearance Settings -->
+            <section class="px-4 pb-4">
+                <h2 class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">
+                    การแสดงผล</h2>
+
+                <!-- Theme Selector -->
+                <div
+                    class="bg-white dark:bg-[#1c2333] rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden">
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="flex items-center justify-center w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-primary">
+                                    <span class="material-symbols-outlined">palette</span>
+                                </div>
+                                <div>
+                                    <p class="font-semibold">ธีมสี</p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">เลือกธีมที่ต้องการ</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Theme Options -->
+                        <div class="grid grid-cols-3 gap-3">
+                            <button onclick="setTheme('light')"
+                                class="theme-option flex flex-col items-center gap-2 p-3 rounded-lg border-2 border-gray-200 dark:border-gray-700 hover:border-primary transition-colors">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-white border border-gray-300 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-gray-600">light_mode</span>
+                                </div>
+                                <span class="text-xs font-medium">โหมดสว่าง</span>
+                            </button>
+
+                            <button onclick="setTheme('dark')"
+                                class="theme-option flex flex-col items-center gap-2 p-3 rounded-lg border-2 border-primary bg-primary/5 transition-colors">
+                                <div class="w-12 h-12 rounded-lg bg-gray-900 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-white">dark_mode</span>
+                                </div>
+                                <span class="text-xs font-medium">โหมดมืด</span>
+                            </button>
+
+                            <button onclick="setTheme('auto')"
+                                class="theme-option flex flex-col items-center gap-2 p-3 rounded-lg border-2 border-gray-200 dark:border-gray-700 hover:border-primary transition-colors">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-gradient-to-br from-white to-gray-900 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-gray-600">brightness_auto</span>
+                                </div>
+                                <span class="text-xs font-medium">อัตโนมัติ</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Language -->
+                    <div class="border-t border-gray-100 dark:border-gray-800 p-4 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-gray-500">language</span>
+                            <span class="font-medium">ภาษา</span>
+                        </div>
+                        <span class="text-sm text-gray-500">ไทย</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notifications -->
+            <section class="px-4 pb-4">
+                <h2 class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">
+                    การแจ้งเตือน</h2>
+
+                <div
+                    class="bg-white dark:bg-[#1c2333] rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden">
+                    <div class="p-4 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-red-500">notifications_active</span>
+                            <div>
+                                <p class="font-medium">การแจ้งเตือน</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">แจ้งเตือนเมื่อมีรายการใหม่</p>
+                            </div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" class="sr-only peer" checked>
+                            <div
+                                class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary">
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- System -->
+            <section class="px-4 pb-4">
+                <h2 class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">ระบบ
+                </h2>
+
+                <div
+                    class="bg-white dark:bg-[#1c2333] rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden divide-y divide-gray-100 dark:divide-gray-800">
+                    <button
+                        class="w-full p-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-gray-500">lock</span>
+                            <span class="font-medium">เปลี่ยนรหัสผ่าน</span>
+                        </div>
+                        <span class="material-symbols-outlined text-gray-400">chevron_right</span>
+                    </button>
+
+                    <button
+                        class="w-full p-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-gray-500">help</span>
+                            <span class="font-medium">ช่วยเหลือและสนับสนุน</span>
+                        </div>
+                        <span class="material-symbols-outlined text-gray-400">chevron_right</span>
+                    </button>
+
+                    <button
+                        class="w-full p-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-gray-500">info</span>
+                            <span class="font-medium">เกี่ยวกับแอป</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-gray-500">v1.0.0</span>
+                            <span class="material-symbols-outlined text-gray-400">chevron_right</span>
+                        </div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Logout -->
+            <section class="px-4 pb-8">
+                <button onclick="handleLogout()"
+                    class="w-full p-4 flex items-center justify-center gap-2 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-xl font-semibold hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span>ออกจากระบบ</span>
+                </button>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav
+            class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white dark:bg-[#1c2333] border-t border-gray-200 dark:border-gray-800 z-30">
+            <div class="flex items-center justify-around h-16 px-4">
+                <a href="index.html"
+                    class="flex flex-col items-center gap-1 text-gray-400 dark:text-gray-500 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">home</span>
+                    <span class="text-xs font-medium">หน้าแรก</span>
+                </a>
+                <a href="requisition.html"
+                    class="flex flex-col items-center gap-1 text-gray-400 dark:text-gray-500 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">add_shopping_cart</span>
+                    <span class="text-xs font-medium">เบิกวัสดุ</span>
+                </a>
+                <a href="tasks.html"
+                    class="flex flex-col items-center gap-1 text-gray-400 dark:text-gray-500 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">assignment</span>
+                    <span class="text-xs font-medium">งาน</span>
+                </a>
+                <a href="settings.html" class="flex flex-col items-center gap-1 text-primary">
+                    <span class="material-symbols-outlined fill-current">settings</span>
+                    <span class="text-xs font-medium">ตั้งค่า</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        function setTheme(theme) {
+            const html = document.documentElement;
+
+            if (theme === 'light') {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else if (theme === 'dark') {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                // Auto mode - use system preference
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                html.classList.toggle('dark', prefersDark);
+                localStorage.setItem('theme', 'auto');
+            }
+
+            // Update active state
+            document.querySelectorAll('.theme-option').forEach(btn => {
+                btn.classList.remove('border-primary', 'bg-primary/5');
+                btn.classList.add('border-gray-200', 'dark:border-gray-700');
+            });
+            event.target.closest('.theme-option').classList.add('border-primary', 'bg-primary/5');
+            event.target.closest('.theme-option').classList.remove('border-gray-200', 'dark:border-gray-700');
+        }
+
+        function handleLogout() {
+            if (confirm('ต้องการออกจากระบบหรือไม่?')) {
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('username');
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+
+</html>

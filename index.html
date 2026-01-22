@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html class="dark" lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ระบบเบิกจ่ายวัสดุ - จัดการคลังสินค้าและวัสดุอุปกรณ์">
+    <meta name="theme-color" content="#135bec">
+    <title>ระบบเบิกจ่ายวัสดุ</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "Noto Sans Thai", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.3s ease-out;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display antialiased text-slate-900 dark:text-white transition-colors duration-200">
+
+    <!-- Main Container -->
+    <div
+        class="relative flex min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark">
+
+        <!-- Top App Bar -->
+        <header
+            class="sticky top-0 z-20 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+            <div class="flex items-center justify-between px-4 py-3">
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/20 text-primary">
+                        <span class="material-symbols-outlined text-2xl">inventory_2</span>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold leading-tight">ระบบเบิกจ่ายวัสดุ</h1>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Material Requisition</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="notificationBtn"
+                        class="relative flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span
+                            class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-background-light dark:border-background-dark"></span>
+                    </button>
+                    <button id="themeToggle"
+                        class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+                        <span class="material-symbols-outlined">dark_mode</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quick Stats -->
+        <section class="px-4 py-6 animate-slide-up">
+            <div class="grid grid-cols-2 gap-3">
+                <!-- Stat Card 1 -->
+                <div
+                    class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-4 text-white shadow-lg shadow-blue-500/30">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="material-symbols-outlined text-3xl opacity-80">pending_actions</span>
+                        <span class="text-xs font-medium bg-white/20 px-2 py-1 rounded-full">รอดำเนินการ</span>
+                    </div>
+                    <p class="text-3xl font-bold mb-1">5</p>
+                    <p class="text-xs opacity-90">รายการรออนุมัติ</p>
+                </div>
+
+                <!-- Stat Card 2 -->
+                <div
+                    class="bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl p-4 text-white shadow-lg shadow-emerald-500/30">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="material-symbols-outlined text-3xl opacity-80">check_circle</span>
+                        <span class="text-xs font-medium bg-white/20 px-2 py-1 rounded-full">สำเร็จ</span>
+                    </div>
+                    <p class="text-3xl font-bold mb-1">24</p>
+                    <p class="text-xs opacity-90">รายการสำเร็จ</p>
+                </div>
+
+                <!-- Stat Card 3 -->
+                <div
+                    class="bg-gradient-to-br from-amber-500 to-amber-600 rounded-xl p-4 text-white shadow-lg shadow-amber-500/30">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="material-symbols-outlined text-3xl opacity-80">inventory</span>
+                        <span class="text-xs font-medium bg-white/20 px-2 py-1 rounded-full">วัสดุ</span>
+                    </div>
+                    <p class="text-3xl font-bold mb-1">156</p>
+                    <p class="text-xs opacity-90">รายการในคลัง</p>
+                </div>
+
+                <!-- Stat Card 4 -->
+                <div
+                    class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl p-4 text-white shadow-lg shadow-purple-500/30">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="material-symbols-outlined text-3xl opacity-80">group</span>
+                        <span class="text-xs font-medium bg-white/20 px-2 py-1 rounded-full">ผู้ใช้</span>
+                    </div>
+                    <p class="text-3xl font-bold mb-1">12</p>
+                    <p class="text-xs opacity-90">ผู้ใช้งานระบบ</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="px-4 pb-6">
+            <h2 class="text-lg font-bold mb-4">เมนูหลัก</h2>
+            <div class="grid grid-cols-2 gap-3">
+                <a href="requisition.html"
+                    class="group bg-white dark:bg-[#1c2333] rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800 hover:shadow-md hover:border-primary/50 transition-all">
+                    <div
+                        class="flex items-center justify-center w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-primary mb-3 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-2xl">add_shopping_cart</span>
+                    </div>
+                    <h3 class="font-bold text-sm mb-1">เบิกวัสดุ</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">เบิกวัสดุอุปกรณ์</p>
+                </a>
+
+                <a href="approval.html"
+                    class="group bg-white dark:bg-[#1c2333] rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800 hover:shadow-md hover:border-primary/50 transition-all">
+                    <div
+                        class="flex items-center justify-center w-12 h-12 rounded-xl bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-400 mb-3 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-2xl">fact_check</span>
+                    </div>
+                    <h3 class="font-bold text-sm mb-1">อนุมัติ</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">อนุมัติการเบิกจ่าย</p>
+                </a>
+
+                <a href="history.html"
+                    class="group bg-white dark:bg-[#1c2333] rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800 hover:shadow-md hover:border-primary/50 transition-all">
+                    <div
+                        class="flex items-center justify-center w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 mb-3 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-2xl">history</span>
+                    </div>
+                    <h3 class="font-bold text-sm mb-1">ประวัติ</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">ประวัติการเบิกจ่าย</p>
+                </a>
+
+                <a href="tasks.html"
+                    class="group bg-white dark:bg-[#1c2333] rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800 hover:shadow-md hover:border-primary/50 transition-all">
+                    <div
+                        class="flex items-center justify-center w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 mb-3 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-2xl">assignment</span>
+                    </div>
+                    <h3 class="font-bold text-sm mb-1">งาน</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">การปฏิบัติงาน</p>
+                </a>
+
+                <a href="reports.html"
+                    class="group bg-white dark:bg-[#1c2333] rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800 hover:shadow-md hover:border-primary/50 transition-all">
+                    <div
+                        class="flex items-center justify-center w-12 h-12 rounded-xl bg-cyan-50 dark:bg-cyan-900/30 text-cyan-600 dark:text-cyan-400 mb-3 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-2xl">analytics</span>
+                    </div>
+                    <h3 class="font-bold text-sm mb-1">รายงาน</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">สรุปรายงาน</p>
+                </a>
+
+                <a href="inventory.html"
+                    class="group bg-white dark:bg-[#1c2333] rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800 hover:shadow-md hover:border-primary/50 transition-all">
+                    <div
+                        class="flex items-center justify-center w-12 h-12 rounded-xl bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 mb-3 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-2xl">inventory</span>
+                    </div>
+                    <h3 class="font-bold text-sm mb-1">คลังวัสดุ</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">จัดการวัสดุ เพิ่ม/ลบ</p>
+                </a>
+
+                <a href="users.html"
+                    class="group bg-white dark:bg-[#1c2333] rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800 hover:shadow-md hover:border-primary/50 transition-all">
+                    <div
+                        class="flex items-center justify-center w-12 h-12 rounded-xl bg-pink-50 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 mb-3 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-2xl">group</span>
+                    </div>
+                    <h3 class="font-bold text-sm mb-1">ผู้ใช้</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">จัดการผู้ใช้งาน</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="px-4 pb-24">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-bold">กิจกรรมล่าสุด</h2>
+                <a href="history.html" class="text-sm text-primary hover:underline">ดูทั้งหมด</a>
+            </div>
+            <div class="space-y-3">
+                <div
+                    class="bg-white dark:bg-[#1c2333] rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800">
+                    <div class="flex items-start gap-3">
+                        <div
+                            class="flex items-center justify-center w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-primary shrink-0">
+                            <span class="material-symbols-outlined">shopping_cart</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="font-semibold text-sm">เบิกวัสดุสำเร็จ</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 truncate">ปากกาลูกลื่น x2, กระดาษ A4 x5
+                            </p>
+                            <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">5 นาทีที่แล้ว</p>
+                        </div>
+                        <span
+                            class="inline-flex items-center px-2 py-1 rounded-md bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-medium">สำเร็จ</span>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white dark:bg-[#1c2333] rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-800">
+                    <div class="flex items-start gap-3">
+                        <div
+                            class="flex items-center justify-center w-10 h-10 rounded-lg bg-yellow-50 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400 shrink-0">
+                            <span class="material-symbols-outlined">pending</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="font-semibold text-sm">รออนุมัติ</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 truncate">สาย HDMI 2m x3</p>
+                            <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">15 นาทีที่แล้ว</p>
+                        </div>
+                        <span
+                            class="inline-flex items-center px-2 py-1 rounded-md bg-yellow-50 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 text-xs font-medium">รอ</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Navigation -->
+        <nav
+            class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white dark:bg-[#1c2333] border-t border-gray-200 dark:border-gray-800 z-30">
+            <div class="flex items-center justify-around h-16 px-4">
+                <a href="index.html" class="flex flex-col items-center gap-1 text-primary">
+                    <span class="material-symbols-outlined fill-current">home</span>
+                    <span class="text-xs font-medium">หน้าแรก</span>
+                </a>
+                <a href="requisition.html"
+                    class="flex flex-col items-center gap-1 text-gray-400 dark:text-gray-500 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">add_shopping_cart</span>
+                    <span class="text-xs font-medium">เบิกวัสดุ</span>
+                </a>
+                <a href="tasks.html"
+                    class="flex flex-col items-center gap-1 text-gray-400 dark:text-gray-500 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">assignment</span>
+                    <span class="text-xs font-medium">งาน</span>
+                </a>
+                <a href="settings.html"
+                    class="flex flex-col items-center gap-1 text-gray-400 dark:text-gray-500 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span class="text-xs font-medium">ตั้งค่า</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html class="dark" lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#135bec">
+    <title>สรุปรายงาน - ระบบเบิกจ่ายวัสดุ</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "Noto Sans Thai", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white">
+
+    <div
+        class="relative flex min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark">
+
+        <!-- Top App Bar -->
+        <header
+            class="sticky top-0 z-20 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+            <div class="flex items-center justify-between px-4 py-3">
+                <button onclick="window.history.back()"
+                    class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                </button>
+                <h1 class="text-lg font-bold flex-1 text-center">สรุปรายงาน</h1>
+                <button
+                    class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+                    <span class="material-symbols-outlined">download</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Period Selector -->
+        <div class="px-4 py-4 flex items-center gap-2 bg-gradient-to-r from-primary/10 to-transparent">
+            <button
+                class="period-btn active flex-1 py-2 px-4 rounded-lg bg-primary text-white text-sm font-medium shadow-md"
+                data-period="month">
+                เดือนนี้
+            </button>
+            <button
+                class="period-btn flex-1 py-2 px-4 rounded-lg bg-white dark:bg-[#1c2333] text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 text-sm font-medium"
+                data-period="quarter">
+                ไตรมาส
+            </button>
+            <button
+                class="period-btn flex-1 py-2 px-4 rounded-lg bg-white dark:bg-[#1c2333] text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 text-sm font-medium"
+                data-period="year">
+                ปีนี้
+            </button>
+        </div>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto pb-24">
+
+            <!-- Summary Stats -->
+            <section class="px-4 py-4">
+                <div
+                    class="bg-gradient-to-br from-primary to-blue-600 rounded-2xl p-6 text-white shadow-xl shadow-primary/30 mb-4">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <p class="text-sm opacity-90">ยอดรวมการเบิกจ่าย</p>
+                            <h2 class="text-4xl font-bold mt-1">845,200</h2>
+                            <p class="text-xs opacity-75 mt-1">บาท</p>
+                        </div>
+                        <div class="flex items-center justify-center w-16 h-16 rounded-full bg-white/20">
+                            <span class="material-symbols-outlined text-4xl">trending_up</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 text-sm">
+                        <span
+                            class="inline-flex items-center px-2 py-1 rounded-full bg-green-500/30 text-white font-medium">
+                            +12%
+                        </span>
+                        <span class="opacity-90">เพิ่มขึ้นจากเดือนที่แล้ว</span>
+                    </div>
+                </div>
+
+                <!-- Quick Stats Grid -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-white dark:bg-[#1c2333] rounded-xl p-4 border border-gray-100 dark:border-gray-800">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs text-gray-500 dark:text-gray-400">จำนวนรายการ</span>
+                            <span class="material-symbols-outlined text-blue-500 text-xl">inventory</span>
+                        </div>
+                        <p class="text-2xl font-bold">1,240</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">รายการ</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-[#1c2333] rounded-xl p-4 border border-gray-100 dark:border-gray-800">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs text-gray-500 dark:text-gray-400">ผู้เบิก</span>
+                            <span class="material-symbols-outlined text-purple-500 text-xl">group</span>
+                        </div>
+                        <p class="text-2xl font-bold text-primary">44</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">คน</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Category Breakdown -->
+            <section class="px-4 pb-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-bold text-lg">สัดส่วนตามหมวดหมู่</h3>
+                    <button class="text-primary text-sm font-medium">ดูทั้งหมด</button>
+                </div>
+
+                <div class="bg-white dark:bg-[#1c2333] rounded-xl p-4 border border-gray-100 dark:border-gray-800">
+                    <!-- Category Item 1 -->
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium">เครื่องเขียน</span>
+                            <span class="text-sm font-bold">65%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                            <div class="bg-blue-500 h-2 rounded-full" style="width: 65%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Category Item 2 -->
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium">อุปกรณ์ไอที</span>
+                            <span class="text-sm font-bold">25%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                            <div class="bg-purple-500 h-2 rounded-full" style="width: 25%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Category Item 3 -->
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium">ความสะอาด</span>
+                            <span class="text-sm font-bold">10%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                            <div class="bg-green-500 h-2 rounded-full" style="width: 10%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Category Item 4 -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium">อื่นๆ</span>
+                            <span class="text-sm font-bold">5%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                            <div class="bg-amber-500 h-2 rounded-full" style="width: 5%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Top Items -->
+            <section class="px-4 pb-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-bold text-lg">รายการยอดนิยม</h3>
+                    <button class="text-primary text-sm font-medium">ดูเพิ่ม</button>
+                </div>
+
+                <div class="space-y-3">
+                    <!-- Item 1 -->
+                    <div
+                        class="bg-white dark:bg-[#1c2333] rounded-xl p-4 border border-gray-100 dark:border-gray-800 flex items-center gap-3">
+                        <div
+                            class="flex items-center justify-center w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-primary shrink-0">
+                            <span class="material-symbols-outlined">description</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="font-semibold text-sm truncate">กระดาษ A4</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">เบิกไปแล้ว / ทั้งหมด</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold text-sm">5 รีม</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">จาก 20</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div
+                        class="bg-white dark:bg-[#1c2333] rounded-xl p-4 border border-gray-100 dark:border-gray-800 flex items-center gap-3">
+                        <div
+                            class="flex items-center justify-center w-12 h-12 rounded-lg bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 shrink-0">
+                            <span class="material-symbols-outlined">print</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="font-semibold text-sm truncate">สาย HDMI 3m</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">เบิกไปแล้ว / ทั้งหมด</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold text-sm">2 เส้น</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">จาก 8</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div
+                        class="bg-white dark:bg-[#1c2333] rounded-xl p-4 border border-gray-100 dark:border-gray-800 flex items-center gap-3">
+                        <div
+                            class="flex items-center justify-center w-12 h-12 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 shrink-0">
+                            <span class="material-symbols-outlined">edit</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="font-semibold text-sm truncate">ปากกาลูกลื่น</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">เบิกไปแล้ว / ทั้งหมด</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold text-sm">3 กล่อง</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">จาก 15</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav
+            class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white dark:bg-[#1c2333] border-t border-gray-200 dark:border-gray-800 z-30">
+            <div class="flex items-center justify-around h-16 px-4">
+                <a href="index.html"
+                    class="flex flex-col items-center gap-1 text-gray-400 dark:text-gray-500 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">home</span>
+                    <span class="text-xs font-medium">หน้าแรก</span>
+                </a>
+                <a href="reports.html" class="flex flex-col items-center gap-1 text-primary">
+                    <span class="material-symbols-outlined fill-current">analytics</span>
+                    <span class="text-xs font-medium">รายงาน</span>
+                </a>
+                <a href="history.html"
+                    class="flex flex-col items-center gap-1 text-gray-400 dark:text-gray-500 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">history</span>
+                    <span class="text-xs font-medium">ประวัติ</span>
+                </a>
+                <a href="settings.html"
+                    class="flex flex-col items-center gap-1 text-gray-400 dark:text-gray-500 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span class="text-xs font-medium">ตั้งค่า</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Period selector
+        document.querySelectorAll('.period-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('.period-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-primary', 'text-white', 'shadow-md');
+                    b.classList.add('bg-white', 'dark:bg-[#1c2333]', 'text-gray-600', 'dark:text-gray-300', 'border');
+                });
+                this.classList.add('active', 'bg-primary', 'text-white', 'shadow-md');
+                this.classList.remove('bg-white', 'dark:bg-[#1c2333]', 'text-gray-600', 'dark:text-gray-300', 'border');
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+{
+  "name": "ระบบเบิกจ่ายวัสดุ",
+  "short_name": "เบิกจ่ายวัสดุ",
+  "description": "ระบบจัดการเบิกจ่ายวัสดุและอุปกรณ์ สำหรับองค์กร",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101622",
+  "theme_color": "#135bec",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%23135bec'/><path d='M96 48L144 72V120L96 144L48 120V72L96 48Z' fill='white'/><path d='M96 60L132 78V114L96 132L60 114V78L96 60Z' fill='%23135bec'/><circle cx='96' cy='96' r='12' fill='white'/></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%23135bec'/><path d='M96 48L144 72V120L96 144L48 120V72L96 48Z' fill='white'/><path d='M96 60L132 78V114L96 132L60 114V78L96 60Z' fill='%23135bec'/><circle cx='96' cy='96' r='12' fill='white'/></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='100' fill='%23135bec'/><path d='M256 128L384 192V320L256 384L128 320V192L256 128Z' fill='white'/><path d='M256 160L352 208V304L256 352L160 304V208L256 160Z' fill='%23135bec'/><circle cx='256' cy='256' r='32' fill='white'/></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='100' fill='%23135bec'/><path d='M256 128L384 192V320L256 384L128 320V192L256 128Z' fill='white'/><path d='M256 160L352 208V304L256 352L160 304V208L256 160Z' fill='%23135bec'/><circle cx='256' cy='256' r='32' fill='white'/></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 720'><rect width='540' height='720' fill='%23101622'/><text x='270' y='360' font-size='48' text-anchor='middle' fill='%23135bec' font-family='sans-serif'>ระบบเบิกจ่ายวัสดุ</text></svg>",
+      "sizes": "540x720",
+      "type": "image/svg+xml",
+      "form_factor": "narrow"
+    }
+  ],
+  "categories": [
+    "business",
+    "productivity",
+    "utilities"
+  ],
+  "lang": "th",
+  "dir": "ltr",
+  "prefer_related_applications": false
+}
